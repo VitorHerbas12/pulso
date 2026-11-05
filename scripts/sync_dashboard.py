@@ -6,9 +6,9 @@ from pathlib import Path
 import google.auth
 import gspread
 
-SPREADSHEET_ID = os.getenv(
-    "SPREADSHEET_ID",
-    "ID-REMOVIDO",
+SPREADSHEET_ID = (
+    os.getenv("SPREADSHEET_ID")
+    or "ID-REMOVIDO"
 )
 
 SCOPES = [
