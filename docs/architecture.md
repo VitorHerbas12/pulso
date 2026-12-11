@@ -1,14 +1,15 @@
-# Arquitetura do VM Intelligence
+# Arquitetura do Pulso
 
 ## Fonte de dados
-Google Sheets continuará responsável por cálculos e registros.
+A planilha privada do Google Sheets guarda os lançamentos e faz os cálculos.
+
+## Sincronização
+`scripts/sync_dashboard.py` lê apenas as células de resumo da planilha. O workflow do GitHub Actions roda o script sob demanda, autenticando com Workload Identity Federation (sem chave salva).
 
 ## Interface
-O site será independente do Google Sites e poderá ser publicado pelo GitHub Pages.
+Página estática (HTML, CSS e JavaScript), publicada na Vercel. A versão pública usa `data/demo.json`, com dados fictícios.
 
 ## Princípios
-- preservar a lógica da planilha;
-- não inventar indicadores;
-- manter Financeiro, Freelance, Estudos, Metas e Inteligência separados;
-- implementar melhorias de forma incremental;
-- manter o projeto 3D ZAMP separado deste repositório.
+- não publicar dados pessoais reais;
+- não inventar indicadores fora do que a planilha calcula;
+- manter o painel leve, sem frameworks.

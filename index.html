@@ -1,38 +1,54 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VM Intelligence — Dashboard</title>
-  <meta name="description" content="Dashboard pessoal de finanças, freelance, estudos, metas e inteligência operacional." />
+  <title>Pulso · Dashboard pessoal</title>
+  <meta name="description" content="Pulso: dashboard pessoal de finanças, metas, estudos e tarefas. Projeto de Vitor Herbas com dados de demonstração." />
+  <meta name="theme-color" content="#0e0d0c" />
+  <meta property="og:title" content="Pulso · Dashboard pessoal" />
+  <meta property="og:description" content="Finanças, metas, estudos e tarefas num só painel. Google Sheets, Python e GitHub Actions." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5383b'/%3E%3Cpath d='M5 17h6l3-7 4 13 3-6h6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    // Aplica o tema salvo antes de desenhar a página (evita piscar)
+    try {
+      const t = localStorage.getItem('pulso-tema');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Navegação principal">
-      <a class="brand" href="#overview" aria-label="VM Intelligence">
-        <span class="brand-mark">VM</span>
+      <a class="brand" href="#visao-geral" aria-label="Pulso, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M5 17h6l3-7 4 13 3-6h6" /></svg>
+        </span>
         <span class="brand-copy">
-          <strong>Intelligence</strong>
-          <small>Control Center</small>
+          <strong>Pulso</strong>
+          <small>Dashboard pessoal</small>
         </span>
       </a>
 
       <nav class="nav">
-        <a class="nav-link active" href="#overview"><span>01</span>Visão geral</a>
-        <a class="nav-link" href="#financeiro"><span>02</span>Financeiro</a>
-        <a class="nav-link" href="#freelance"><span>03</span>Freelance</a>
-        <a class="nav-link" href="#produtividade"><span>04</span>Produtividade</a>
-        <a class="nav-link" href="#metas"><span>05</span>Metas</a>
-        <a class="nav-link" href="#inteligencia"><span>06</span>Inteligência</a>
-        <a class="nav-link" href="#dividas"><span>07</span>Dívidas</a>
+        <a class="nav-link active" href="#visao-geral"><span>01</span>Visão geral</a>
+        <a class="nav-link" href="#financas"><span>02</span>Finanças</a>
+        <a class="nav-link" href="#metas"><span>03</span>Metas</a>
+        <a class="nav-link" href="#estudos"><span>04</span>Estudos</a>
+        <a class="nav-link" href="#tarefas"><span>05</span>Tarefas</a>
+        <a class="nav-link" href="#acoes"><span>06</span>Central de ação</a>
+        <a class="nav-link" href="#como-funciona"><span>07</span>Como funciona</a>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="sync-dot"></div>
+        <span class="demo-dot" aria-hidden="true"></span>
         <div>
-          <strong>Base conectada</strong>
-          <small>Google Sheets + GitHub</small>
+          <strong>Modo demonstração</strong>
+          <small>Todos os números são fictícios</small>
         </div>
       </div>
     </aside>
@@ -40,278 +56,149 @@
     <main class="content">
       <header class="topbar">
         <div>
-          <p class="eyebrow">VM FINANCIAL & FREELANCE INTELLIGENCE</p>
-          <h1>Seu centro de decisão.</h1>
+          <p class="eyebrow">PULSO · DASHBOARD PESSOAL</p>
+          <h1>Tudo o que importa no mês, num só lugar.</h1>
         </div>
         <div class="topbar-actions">
-          <span class="status-pill"><span></span>Sistema operacional</span>
-          <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema">◐</button>
+          <span class="pill pill-demo" title="Este painel público usa dados de exemplo">Dados fictícios</span>
+          <span class="pill"><span class="pill-dot"></span>Atualizado em <strong data-bind="atualizado">—</strong></span>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar entre tema claro e escuro">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          </button>
         </div>
       </header>
 
-      <section class="hero-grid" id="overview">
-        <article class="hero-card hero-card-main">
-          <div class="hero-card-head">
-            <div>
-              <p class="card-kicker">STATUS GERAL</p>
-              <h2>Visão executiva</h2>
-            </div>
-            <span class="live-chip">AO VIVO</span>
-          </div>
-
-          <div class="hero-metrics">
-            <div>
-              <small>Saldo acumulado</small>
-              <strong data-metric="saldo">R$ 0,00</strong>
-              <span class="metric-note positive">● Saldo positivo</span>
-            </div>
-            <div>
-              <small>Receita do mês</small>
-              <strong data-metric="receita">R$ 0,00</strong>
-              <span class="metric-note">Meta mensal: R$ 1.000</span>
-            </div>
-            <div>
-              <small>Despesas</small>
-              <strong data-metric="despesas">R$ 0,00</strong>
-              <span class="metric-note">Orçamento controlado</span>
-            </div>
-          </div>
+      <!-- 01 · Visão geral -->
+      <section class="kpi-grid" id="visao-geral" aria-label="Indicadores principais">
+        <article class="kpi">
+          <small>Saldo acumulado</small>
+          <strong data-bind="saldo">—</strong>
+          <span class="delta" data-delta="saldo_pct"></span>
         </article>
-
-        <article class="hero-card compact-card">
-          <p class="card-kicker">CÂMBIO</p>
-          <div class="metric-stack">
-            <strong data-metric="cambio">R$ 5,44</strong>
-            <span>USD / BRL</span>
-          </div>
-          <div class="mini-status">
-            <span class="dot positive-dot"></span>
-            <span>Estável</span>
-          </div>
+        <article class="kpi">
+          <small>Receitas do mês</small>
+          <strong data-bind="receita">—</strong>
+          <span class="delta" data-delta="receita_pct"></span>
         </article>
-
-        <article class="hero-card compact-card">
-          <p class="card-kicker">TAXA FREELANCE</p>
-          <div class="metric-stack">
-            <strong data-metric="taxa">US$ 12</strong>
-            <span>por hora</span>
-          </div>
-          <div class="mini-status">
-            <span class="dot"></span>
-            <span>40h livres / mês</span>
-          </div>
+        <article class="kpi">
+          <small>Despesas do mês</small>
+          <strong data-bind="despesas">—</strong>
+          <span class="delta" data-delta="despesas_pct" data-inverso="true"></span>
+        </article>
+        <article class="kpi">
+          <small>Câmbio USD / BRL</small>
+          <strong data-bind="cambio">—</strong>
+          <span class="delta" data-delta="cambio_pct" data-neutro="true"></span>
         </article>
       </section>
 
-      <section class="dashboard-section" id="metas">
+      <!-- 02 · Finanças -->
+      <section class="section" id="financas">
         <div class="section-title">
-          <div>
-            <p class="eyebrow">OBJETIVO PRINCIPAL</p>
-            <h2 data-metric="ninjaTitle">Kawasaki Ninja 500 SE</h2>
-          </div>
-          <span class="deadline">Prazo: 31/12/2027</span>
+          <div><p class="eyebrow">02 · FINANÇAS</p><h2>Receitas e despesas</h2></div>
+          <span class="section-meta">Últimos 6 meses</span>
         </div>
-
-        <article class="goal-card">
-          <div class="goal-summary">
-            <div>
-              <small>Acumulado</small>
-              <strong data-metric="ninjaAcumulado">R$ 0,00</strong>
-            </div>
-            <div>
-              <small>Meta total</small>
-              <strong data-metric="ninjaMeta">R$ 47.000,00</strong>
-            </div>
-            <div>
-              <small>Saldo restante</small>
-              <strong data-metric="ninjaRestante">R$ 47.000,00</strong>
-            </div>
-            <div>
-              <small>Progresso</small>
-              <strong data-metric="ninjaProgresso">0,0%</strong>
-            </div>
-          </div>
-
-          <div class="goal-progress">
-            <div class="progress-track"><span id="ninjaProgressBar"></span></div>
-            <div class="progress-labels"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-          </div>
-
-          <div class="goal-details">
-            <div><small>Aporte necessário</small><strong>R$ 2.857,14 / mês</strong></div>
-            <div><small>Dedicação freelance</small><strong>46,4 h / mês</strong></div>
-            <div class="risk"><small>Margem de capacidade</small><strong>-6,4 h / mês</strong></div>
-          </div>
-        </article>
-      </section>
-
-      <section class="dashboard-section" id="financeiro">
-        <div class="section-title">
-          <div><p class="eyebrow">FINANCEIRO</p><h2>Saúde financeira</h2></div>
-        </div>
-        <div class="panel-grid three">
+        <div class="grid grid-2-1">
           <article class="panel">
-            <div class="panel-head"><h3>Receitas</h3><span class="tag">Mês atual</span></div>
-            <div class="big-number">R$ 0,00</div>
-            <p>Nenhuma receita registrada neste período.</p>
-          </article>
-          <article class="panel">
-            <div class="panel-head"><h3>Despesas</h3><span class="tag">Mês atual</span></div>
-            <div class="big-number">R$ 0,00</div>
-            <p>Nenhuma despesa registrada neste período.</p>
-          </article>
-          <article class="panel">
-            <div class="panel-head"><h3>Reserva</h3><span class="tag">Meta</span></div>
-            <div class="big-number">R$ 25.000</div>
-            <p>Meta de segurança financeira configurada.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="dashboard-section" id="freelance">
-        <div class="section-title">
-          <div><p class="eyebrow">FREELANCE</p><h2>Funil comercial</h2></div>
-          <span class="section-meta">Pipeline atual</span>
-        </div>
-
-        <div class="panel-grid two">
-          <article class="panel funnel-panel">
-            <div class="funnel-row"><span>Propostas</span><strong>0</strong></div>
-            <div class="funnel-row"><span>Entrevistas</span><strong>0</strong></div>
-            <div class="funnel-row"><span>Contratos</span><strong>0</strong></div>
-            <div class="funnel-row"><span>Connects usados</span><strong>0</strong></div>
-            <div class="panel-footer"><span>Taxa de conversão</span><strong>0,0%</strong></div>
-          </article>
-
-          <article class="panel comparison-panel">
-            <div class="panel-head"><h3>Hourly vs Fixed Price</h3></div>
-            <div class="compare-grid">
-              <div>
-                <small>Hourly</small>
-                <strong>R$ 61,63/h</strong>
-                <span>Base operacional</span>
-              </div>
-              <div class="featured">
-                <small>Fixed Price</small>
-                <strong>R$ 153,26/h</strong>
-                <span>+149% vs base</span>
+            <div class="panel-head">
+              <h3>Evolução mensal</h3>
+              <div class="legend">
+                <span><i class="sw sw-in"></i>Receitas</span>
+                <span><i class="sw sw-out"></i>Despesas</span>
               </div>
             </div>
+            <div class="bar-chart" id="chartMeses" role="img" aria-label="Gráfico de receitas e despesas dos últimos seis meses"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h3>Para onde foi o dinheiro</h3><span class="tag">Dezembro</span></div>
+            <ul class="cat-list" id="listaCategorias"></ul>
           </article>
         </div>
       </section>
 
-      <section class="dashboard-section" id="produtividade">
+      <!-- 03 · Metas -->
+      <section class="section" id="metas">
         <div class="section-title">
-          <div><p class="eyebrow">EXECUÇÃO</p><h2>Produtividade & estudos</h2></div>
+          <div><p class="eyebrow">03 · METAS</p><h2>Objetivos em andamento</h2></div>
         </div>
+        <div class="grid grid-3" id="listaMetas"></div>
+      </section>
 
-        <div class="panel-grid two">
+      <!-- 04 · Estudos -->
+      <section class="section" id="estudos">
+        <div class="section-title">
+          <div><p class="eyebrow">04 · ESTUDOS</p><h2>Horas de estudo por semana</h2></div>
+          <span class="section-meta">Meta: <strong data-bind="metaEstudo">—</strong></span>
+        </div>
+        <div class="grid grid-2-1">
           <article class="panel">
-            <div class="panel-head"><h3>Backlog</h3><span class="tag">Tarefas</span></div>
+            <div class="panel-head">
+              <h3>Últimas 8 semanas</h3>
+              <div class="legend"><span><i class="sw sw-goal"></i>Meta semanal</span></div>
+            </div>
+            <div class="bar-chart single" id="chartEstudos" role="img" aria-label="Gráfico de horas de estudo nas últimas oito semanas"></div>
+          </article>
+          <article class="panel study-panel">
+            <div class="ring" id="ringEstudo"><span data-bind="pctEstudo">0%</span></div>
+            <div>
+              <small>Semana atual</small>
+              <strong data-bind="horasSemana">—</strong>
+              <p>Foco do momento: <b data-bind="foco">—</b></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05 · Tarefas -->
+      <section class="section" id="tarefas">
+        <div class="section-title">
+          <div><p class="eyebrow">05 · TAREFAS</p><h2>Andamento das tarefas</h2></div>
+        </div>
+        <div class="grid grid-1-2">
+          <article class="panel">
             <div class="stat-list">
-              <div><span>A fazer</span><strong>0</strong></div>
-              <div><span>Em andamento</span><strong>0</strong></div>
-              <div><span>Em revisão</span><strong>0</strong></div>
-              <div><span>Concluídas</span><strong>0</strong></div>
+              <div><span>A fazer</span><strong data-bind="aFazer">0</strong></div>
+              <div><span>Em andamento</span><strong data-bind="andamento">0</strong></div>
+              <div><span>Em revisão</span><strong data-bind="revisao">0</strong></div>
+              <div><span>Concluídas</span><strong data-bind="concluidas">0</strong></div>
             </div>
           </article>
-
           <article class="panel">
-            <div class="panel-head"><h3>Capacitação</h3><span class="tag">10h / semana</span></div>
-            <div class="study-progress">
-              <div class="study-ring"><span>0%</span></div>
-              <div>
-                <strong>0h realizadas</strong>
-                <p>Primeiro foco sugerido: Python.</p>
-              </div>
-            </div>
+            <div class="panel-head"><h3>Próximas entregas</h3></div>
+            <ul class="task-list" id="listaTarefas"></ul>
           </article>
         </div>
       </section>
 
-      <section class="dashboard-section" id="inteligencia">
+      <!-- 06 · Central de ação -->
+      <section class="section" id="acoes">
         <div class="section-title">
-          <div><p class="eyebrow">INTELIGÊNCIA</p><h2>Central de ação</h2></div>
-          <span class="section-meta">Próximas decisões</span>
+          <div><p class="eyebrow">06 · CENTRAL DE AÇÃO</p><h2>O que os números estão dizendo</h2></div>
         </div>
-
-        <div class="action-grid">
-          <article class="action-card">
-            <span class="action-number">01</span>
-            <small>PRÓXIMA TAREFA</small>
-            <h3>Nenhuma tarefa cadastrada</h3>
-            <p>Cadastre a próxima entrega na aba TAREFAS.</p>
-          </article>
-          <article class="action-card">
-            <span class="action-number">02</span>
-            <small>OPORTUNIDADE</small>
-            <h3>Pipeline vazio</h3>
-            <p>Cadastre uma oportunidade para alimentar o funil.</p>
-          </article>
-          <article class="action-card">
-            <span class="action-number">03</span>
-            <small>FOCO DE ESTUDO</small>
-            <h3>Python</h3>
-            <p>Meta semanal de 10 horas de desenvolvimento técnico.</p>
-          </article>
-          <article class="action-card">
-            <span class="action-number">04</span>
-            <small>META</small>
-            <h3>Kawasaki Ninja 500 SE</h3>
-            <p>0,0% concluído • faltam R$ 47.000,00.</p>
-          </article>
-        </div>
-
-        <article class="priority-banner">
-          <div>
-            <small>PRIORIDADE AGORA</small>
-            <strong>Cadastre dados reais para ativar a inteligência do sistema.</strong>
-          </div>
-          <span class="arrow">→</span>
-        </article>
+        <div class="grid grid-3" id="listaAcoes"></div>
       </section>
 
-
-      <section class="dashboard-section" id="dividas">
+      <!-- 07 · Como funciona -->
+      <section class="section" id="como-funciona">
         <div class="section-title">
-          <div><p class="eyebrow">DÍVIDAS PESSOAIS</p><h2>Controle & prioridade</h2></div>
-          <span class="section-meta">Atualização automática</span>
+          <div><p class="eyebrow">07 · COMO FUNCIONA</p><h2>Da planilha ao painel</h2></div>
         </div>
-
-        <div class="panel-grid three">
-          <article class="panel">
-            <div class="panel-head"><h3>Total em aberto</h3><span class="tag">Saldo</span></div>
-            <div class="big-number" data-metric="dividasTotal">R$ 0,00</div>
-            <p>Somatório do saldo restante das dívidas cadastradas.</p>
-          </article>
-
-          <article class="panel">
-            <div class="panel-head"><h3>Parcela mensal</h3><span class="tag">Compromisso</span></div>
-            <div class="big-number" data-metric="dividasParcela">R$ 0,00</div>
-            <p>Valor mensal comprometido com dívidas ainda ativas.</p>
-          </article>
-
-          <article class="panel">
-            <div class="panel-head"><h3>Dívidas ativas</h3><span class="tag">Quantidade</span></div>
-            <div class="big-number" data-metric="dividasAtivas">0</div>
-            <p>Próximo vencimento: <strong data-metric="dividasVencimento">—</strong></p>
-          </article>
-        </div>
-
-        <article class="priority-banner">
-          <div>
-            <small>PRIORIDADE DE QUITAÇÃO</small>
-            <strong data-metric="dividasPrioridade">Nenhuma dívida cadastrada</strong>
-            <p data-metric="dividasRecomendacao">Cadastre suas dívidas para ativar as recomendações.</p>
-          </div>
-          <span class="arrow">→</span>
-        </article>
+        <ol class="flow">
+          <li><span>01</span><strong>Google Sheets</strong><p>A planilha privada guarda os lançamentos e faz os cálculos.</p></li>
+          <li><span>02</span><strong>Python</strong><p>Um script lê só as células de resumo, nunca as linhas individuais.</p></li>
+          <li><span>03</span><strong>GitHub Actions</strong><p>Executa o script com autenticação sem chave (Workload Identity).</p></li>
+          <li><span>04</span><strong>Painel web</strong><p>HTML, CSS e JavaScript puros, publicados na Vercel.</p></li>
+        </ol>
+        <p class="note">Esta versão pública mostra <b>dados de demonstração</b>. Os dados reais ficam apenas na planilha privada.</p>
       </section>
 
       <footer class="footer">
-        <span>VM Intelligence • Control Center</span>
-        <span>Google Sheets + GitHub Backup</span>
+        <span>Pulso · Dashboard pessoal — projeto de Vitor Herbas</span>
+        <span>
+          <a href="https://vm-portfolio-dusky.vercel.app" target="_blank" rel="noopener">Portfólio</a> ·
+          <a href="https://github.com/VitorHerbas12/vm-intelligence" target="_blank" rel="noopener">Código no GitHub</a>
+        </span>
       </footer>
     </main>
   </div>

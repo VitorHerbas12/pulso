@@ -1,0 +1,66 @@
+{
+  "aviso": "Dados fictícios, apenas para demonstração do painel.",
+  "atualizado_em": "2026-12-10",
+  "financas": {
+    "saldo_brl": 4280.5,
+    "receita_mes_brl": 1850.0,
+    "despesas_mes_brl": 1124.9,
+    "cambio_usd_brl": 5.42,
+    "variacao": {
+      "saldo_pct": 8.4,
+      "receita_pct": 5.1,
+      "despesas_pct": -3.2,
+      "cambio_pct": 0.6
+    },
+    "historico": [
+      { "mes": "Jul", "receita": 1500, "despesas": 1210 },
+      { "mes": "Ago", "receita": 1520, "despesas": 1180 },
+      { "mes": "Set", "receita": 1610, "despesas": 1290 },
+      { "mes": "Out", "receita": 1700, "despesas": 1150 },
+      { "mes": "Nov", "receita": 1760, "despesas": 1162 },
+      { "mes": "Dez", "receita": 1850, "despesas": 1125 }
+    ],
+    "categorias": [
+      { "nome": "Transporte", "valor": 320.0 },
+      { "nome": "Alimentação", "valor": 295.4 },
+      { "nome": "Cursos e livros", "valor": 189.9 },
+      { "nome": "Assinaturas", "valor": 119.6 },
+      { "nome": "Lazer", "valor": 200.0 }
+    ]
+  },
+  "metas": [
+    { "titulo": "Reserva de emergência", "atual": 4280.5, "alvo": 6000, "unidade": "brl", "prazo": "Jun/2027" },
+    { "titulo": "Curso de Python concluído", "atual": 18, "alvo": 24, "unidade": "módulos", "prazo": "Mar/2027" },
+    { "titulo": "Projetos no portfólio", "atual": 4, "alvo": 6, "unidade": "projetos", "prazo": "Dez/2027" }
+  ],
+  "estudos": {
+    "meta_semanal_h": 10,
+    "foco": "Python",
+    "semanas": [
+      { "rotulo": "S1", "horas": 6 },
+      { "rotulo": "S2", "horas": 8.5 },
+      { "rotulo": "S3", "horas": 7 },
+      { "rotulo": "S4", "horas": 10 },
+      { "rotulo": "S5", "horas": 9 },
+      { "rotulo": "S6", "horas": 11.5 },
+      { "rotulo": "S7", "horas": 8 },
+      { "rotulo": "S8", "horas": 7.5 }
+    ]
+  },
+  "tarefas": {
+    "a_fazer": 5,
+    "em_andamento": 2,
+    "em_revisao": 1,
+    "concluidas": 14,
+    "proximas": [
+      { "titulo": "Revisar módulo de listas em Python", "prazo": "12/12", "prioridade": "Alta" },
+      { "titulo": "Publicar novo projeto no portfólio", "prazo": "15/12", "prioridade": "Média" },
+      { "titulo": "Organizar gastos de dezembro", "prazo": "20/12", "prioridade": "Baixa" }
+    ]
+  },
+  "acoes": [
+    { "rotulo": "Próximo passo", "titulo": "Fechar a semana com 10h de estudo", "detalhe": "Faltam 2,5h para bater a meta semanal." },
+    { "rotulo": "Atenção", "titulo": "Transporte é o maior gasto do mês", "detalhe": "28% das despesas de dezembro." },
+    { "rotulo": "Conquista", "titulo": "Despesas caíram 3,2%", "detalhe": "Segundo mês seguido abaixo da média." }
+  ]
+}

@@ -1,8 +1,6 @@
-# Arquivos internos que não devem ir para o deploy da Vercel
+# Arquivos internos que não vão para o site na Vercel
 .github
 scripts
-
-# Mantemos no deploy:
-# index.html
-# assets/
-# data/dashboard.json
+docs
+README.md
+data/README.md

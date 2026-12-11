@@ -6,17 +6,16 @@ from pathlib import Path
 import google.auth
 import gspread
 
-SPREADSHEET_ID = (
-    os.getenv("SPREADSHEET_ID")
-    or "ID-REMOVIDO"
-)
+# O ID da planilha vem só da variável de ambiente (nunca fica no código).
+SPREADSHEET_ID = os.environ["SPREADSHEET_ID"]
 
 SCOPES = [
     "https://www.googleapis.com/auth/spreadsheets.readonly",
     "https://www.googleapis.com/auth/drive.readonly",
 ]
 
-OUTPUT = Path("data/dashboard.json")
+# Por padrão grava fora do site público; o workflow aponta para uma pasta temporária.
+OUTPUT = Path(os.getenv("OUTPUT_PATH", "dashboard.local.json"))
 
 
 def number(value, default=0.0):

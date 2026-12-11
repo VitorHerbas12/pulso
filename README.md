@@ -1,60 +1,54 @@
-# VM Intelligence
+# Pulso · Dashboard pessoal
 
-Dashboard web pessoal para finanças, freelance, estudos, metas e inteligência operacional.
+Painel pessoal de **finanças, metas, estudos e tarefas**, feito com HTML, CSS e JavaScript puros, com tema claro e escuro.
 
-## Arquitetura
+**Ver online:** https://vm-intelligence.vercel.app
+
+> A versão pública usa **dados de demonstração** (`data/demo.json`). Os dados reais ficam apenas numa planilha privada do Google Sheets e não são publicados.
+
+## O que o painel mostra
+
+- **Visão geral:** saldo, receitas, despesas e câmbio, com variação em relação ao mês anterior
+- **Finanças:** gráfico de receitas x despesas dos últimos 6 meses e gastos por categoria
+- **Metas:** objetivos com barra de progresso e prazo
+- **Estudos:** horas por semana comparadas com a meta semanal
+- **Tarefas:** andamento e próximas entregas
+- **Central de ação:** recomendações a partir dos números
+
+## Como funciona
 
 ```text
-Google Sheets privado
+Google Sheets privado (lançamentos e cálculos)
         ↓
-GitHub Actions + Workload Identity Federation
+scripts/sync_dashboard.py (lê só as células de resumo)
         ↓
-scripts/sync_dashboard.py
+GitHub Actions + Workload Identity Federation (sem chave JSON)
         ↓
-data/dashboard.json (somente indicadores sanitizados)
-        ↓
-Site VM Intelligence
+Painel web publicado na Vercel
 ```
 
-A planilha permanece como fonte principal de dados e cálculos. O site público nunca lê linhas transacionais diretamente e não contém credenciais Google.
+## Tecnologias
+
+HTML · CSS · JavaScript · Python · GitHub Actions · Google Sheets API · Vercel
+
+## Estrutura
+
+```text
+index.html               página do painel
+assets/css/styles.css    visual (temas claro e escuro)
+assets/js/app.js         monta gráficos e cartões a partir do JSON
+data/demo.json           dados fictícios da demonstração
+scripts/                 sincronização com a planilha (Python)
+.github/workflows/       execução manual da sincronização
+```
 
 ## Segurança
 
-O arquivo público `data/dashboard.json` deve conter apenas métricas agregadas e informações aprovadas para exibição.
+- O ID da planilha fica numa variável do repositório, não no código.
+- A autenticação com o Google usa Workload Identity Federation, sem chave salva.
+- O script lê apenas células agregadas; nenhuma linha individual é exportada.
+- Nada da planilha real é gravado neste repositório.
 
-Nunca publicar:
+---
 
-- lançamentos individuais de receitas/despesas
-- nomes privados de clientes
-- e-mails
-- tokens
-- chaves de Service Account
-- credenciais ou secrets
-- conteúdo integral do Google Sheets
-
-## Áreas do dashboard
-
-- Visão geral
-- Financeiro
-- Freelance
-- Produtividade
-- Metas
-- Inteligência / Central de Ação
-
-## Sincronização
-
-O workflow está em:
-
-`.github/workflows/sync_dashboard.yml`
-
-O script responsável por gerar a camada pública está em:
-
-`scripts/sync_dashboard.py`
-
-A autenticação usa Workload Identity Federation, sem chave JSON.
-
-## Projetos separados
-
-Este repositório é exclusivo do **VM Intelligence**.
-
-O projeto 3D ZAMP WORLD deve permanecer em repositório separado e não faz parte desta arquitetura.
+Projeto de [Vitor Herbas](https://vm-portfolio-dusky.vercel.app).
