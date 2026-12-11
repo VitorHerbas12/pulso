@@ -45,10 +45,10 @@
       </nav>
 
       <div class="sidebar-footer">
-        <span class="demo-dot" aria-hidden="true"></span>
+        <span class="demo-dot" id="statusDot" aria-hidden="true"></span>
         <div>
-          <strong>Modo demonstração</strong>
-          <small>Todos os números são fictícios</small>
+          <strong data-bind="statusTitulo">Carregando…</strong>
+          <small data-bind="statusTexto">Conectando à planilha</small>
         </div>
       </div>
     </aside>
@@ -60,8 +60,8 @@
           <h1>Tudo o que importa no mês, num só lugar.</h1>
         </div>
         <div class="topbar-actions">
-          <span class="pill pill-demo" title="Este painel público usa dados de exemplo">Dados fictícios</span>
-          <span class="pill"><span class="pill-dot"></span>Atualizado em <strong data-bind="atualizado">—</strong></span>
+          <span class="pill pill-demo" id="pillModo">Carregando</span>
+          <span class="pill"><span class="pill-dot"></span>Atualizado <strong data-bind="atualizado">—</strong></span>
           <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar entre tema claro e escuro">
             <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
@@ -72,24 +72,24 @@
       <!-- 01 · Visão geral -->
       <section class="kpi-grid" id="visao-geral" aria-label="Indicadores principais">
         <article class="kpi">
-          <small>Saldo acumulado</small>
-          <strong data-bind="saldo">—</strong>
-          <span class="delta" data-delta="saldo_pct"></span>
+          <small>Estudo da semana</small>
+          <strong data-bind="kpiEstudo">—</strong>
+          <span class="delta" data-bind="kpiEstudoSub"></span>
         </article>
         <article class="kpi">
-          <small>Receitas do mês</small>
-          <strong data-bind="receita">—</strong>
-          <span class="delta" data-delta="receita_pct"></span>
+          <small>Tarefas concluídas</small>
+          <strong data-bind="kpiTarefas">—</strong>
+          <span class="delta" data-bind="kpiTarefasSub"></span>
         </article>
         <article class="kpi">
-          <small>Despesas do mês</small>
-          <strong data-bind="despesas">—</strong>
-          <span class="delta" data-delta="despesas_pct" data-inverso="true"></span>
+          <small>Meta principal</small>
+          <strong data-bind="kpiMeta">—</strong>
+          <span class="delta" data-bind="kpiMetaSub">progresso acumulado</span>
         </article>
         <article class="kpi">
           <small>Câmbio USD / BRL</small>
           <strong data-bind="cambio">—</strong>
-          <span class="delta" data-delta="cambio_pct" data-neutro="true"></span>
+          <span class="delta">cotação usada na planilha</span>
         </article>
       </section>
 
@@ -97,7 +97,7 @@
       <section class="section" id="financas">
         <div class="section-title">
           <div><p class="eyebrow">02 · FINANÇAS</p><h2>Receitas e despesas</h2></div>
-          <span class="section-meta">Últimos 6 meses</span>
+          <span class="pill pill-demo" title="Valores financeiros reais não são publicados">Exemplo ilustrativo</span>
         </div>
         <div class="grid grid-2-1">
           <article class="panel">
@@ -134,7 +134,7 @@
         <div class="grid grid-2-1">
           <article class="panel">
             <div class="panel-head">
-              <h3>Últimas 8 semanas</h3>
+              <h3>Semanas registradas</h3>
               <div class="legend"><span><i class="sw sw-goal"></i>Meta semanal</span></div>
             </div>
             <div class="bar-chart single" id="chartEstudos" role="img" aria-label="Gráfico de horas de estudo nas últimas oito semanas"></div>
@@ -165,7 +165,7 @@
             </div>
           </article>
           <article class="panel">
-            <div class="panel-head"><h3>Próximas entregas</h3></div>
+            <div class="panel-head"><h3>Próxima entrega</h3></div>
             <ul class="task-list" id="listaTarefas"></ul>
           </article>
         </div>
@@ -187,10 +187,10 @@
         <ol class="flow">
           <li><span>01</span><strong>Google Sheets</strong><p>A planilha privada guarda os lançamentos e faz os cálculos.</p></li>
           <li><span>02</span><strong>Python</strong><p>Um script lê só as células de resumo, nunca as linhas individuais.</p></li>
-          <li><span>03</span><strong>GitHub Actions</strong><p>Executa o script com autenticação sem chave (Workload Identity).</p></li>
+          <li><span>03</span><strong>GitHub Actions</strong><p>A cada 30 minutos roda o script, sem chave salva (Workload Identity), e publica só o que mudou.</p></li>
           <li><span>04</span><strong>Painel web</strong><p>HTML, CSS e JavaScript puros, publicados na Vercel.</p></li>
         </ol>
-        <p class="note">Esta versão pública mostra <b>dados de demonstração</b>. Os dados reais ficam apenas na planilha privada.</p>
+        <p class="note">Estudos, tarefas, metas e câmbio são <b>atualizados ao vivo</b> a partir da planilha. Valores financeiros pessoais nunca são publicados: a seção de finanças usa um <b>exemplo ilustrativo</b>.</p>
       </section>
 
       <footer class="footer">

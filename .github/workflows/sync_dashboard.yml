@@ -1,16 +1,22 @@
-name: Testar sincronização
+name: Sincronizar ao vivo
 
-# Execução apenas manual. O site público usa dados de demonstração
-# (data/demo.json); os dados reais da planilha não são publicados no repositório.
+# A cada 30 minutos lê a planilha privada e publica em data/live.json
+# só indicadores não sensíveis (câmbio, estudos, tarefas e % da meta).
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
+concurrency:
+  group: pulso-sync
+  cancel-in-progress: false
+
 jobs:
-  sync-dashboard:
+  sync:
     runs-on: ubuntu-latest
 
     steps:
@@ -37,8 +43,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
 
-      - name: Ler a planilha e validar os indicadores
+      - name: Ler a planilha e gerar indicadores públicos
         env:
           SPREADSHEET_ID: ${{ vars.SPREADSHEET_ID }}
-          OUTPUT_PATH: ${{ runner.temp }}/dashboard.json
         run: python scripts/sync_dashboard.py
+
+      - name: Publicar se algo mudou
+        run: |
+          if [ -z "$(git status --porcelain -- data/live.json)" ]; then
+            echo "Nenhuma alteração nos indicadores."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/live.json
+          git commit -m "data: atualiza indicadores ao vivo"
+          git push
